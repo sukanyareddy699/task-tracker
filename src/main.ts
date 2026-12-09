@@ -103,3 +103,51 @@ Time spent: ${percentageSpent}%
 ================================
 
 `);
+
+// day 3  -1
+const tasks: string[] = [
+  "Learn TypeScript",
+  "Practice CSS",
+  "Learn Git",
+  "Update portfolio",
+  "Read documentation",
+];
+console.log(tasks);
+// 2
+const newTask: string = "Learn React";
+if (tasks.includes(newTask)) {
+  console.log("Task already exists!");
+} else {
+  tasks.push(newTask);
+  console.log(`Task added: ${newTask}`);
+}
+// 3
+const taskToRemove: string = "Practice CSS";
+const index = tasks.indexOf(taskToRemove);
+if (index != -1) {
+  tasks.splice(index, 1);
+  console.log("Task removed: Practice CSS");
+} else {
+  console.log("Task not found!");
+}
+
+//4
+const searchTask: string = "Learn Git";
+const searchTask1: string = "Learn Python";
+if (tasks.includes(searchTask)) {
+  console.log(`Search: ${searchTask}`);
+  console.log(`Result: Task found!`);
+} else {
+  console.log(`Result: Task not found!`);
+}
+
+//5
+const TaskTracker: string[] = [
+  " Learn TypeScript",
+  " Learn Git",
+  " Update portfolio",
+  " Read documentation",
+  " Learn React",
+];
+
+console.log(TaskTracker);
