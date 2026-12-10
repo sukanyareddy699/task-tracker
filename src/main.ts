@@ -113,6 +113,7 @@ const tasks: string[] = [
   "Read documentation",
 ];
 console.log(tasks);
+console.log(`------------------------------------------`);
 // 2
 const newTask: string = "Learn React";
 if (tasks.includes(newTask)) {
@@ -121,6 +122,7 @@ if (tasks.includes(newTask)) {
   tasks.push(newTask);
   console.log(`Task added: ${newTask}`);
 }
+console.log(`------------------------------------------`);
 // 3
 const taskToRemove: string = "Practice CSS";
 const index = tasks.indexOf(taskToRemove);
@@ -131,6 +133,7 @@ if (index != -1) {
   console.log("Task not found!");
 }
 
+console.log(`------------------------------------------`);
 //4
 const searchTask: string = "Learn Git";
 const searchTask1: string = "Learn Python";
@@ -141,6 +144,7 @@ if (tasks.includes(searchTask)) {
   console.log(`Result: Task not found!`);
 }
 
+console.log(`------------------------------------------`);
 //5
 const TaskTracker: string[] = [
   " Learn TypeScript",
@@ -151,3 +155,76 @@ const TaskTracker: string[] = [
 ];
 
 console.log(TaskTracker);
+console.log(`------------------------------------------`);
+
+//6
+console.log(`
+=======================
+             TASK TRACKER
+=======================
+`);
+for (let i = 0; i < tasks.length; i++) {
+  console.log(`${i + 1}. ${tasks[i]}`);
+}
+console.log(`--------------------------------------
+Total tasks: ${tasks.length}
+==========================`);
+
+//7
+console.log(`
+=======================
+    TASK TRACKER
+=======================
+`);
+if (tasks.length > 0) {
+  for (let i = 0; i < tasks.length; i++) {
+    console.log(`${i + 1}. ${tasks[i]}`);
+  }
+} else {
+  console.log(`No tasks available.`);
+}
+console.log(`
+----------------------------
+Total tasks: ${tasks.length}
+==========================`);
+
+//8
+const backupTasks = [...tasks];
+backupTasks.push("Learn Python");
+console.log(`Original task: ${tasks}`);
+console.log(`Backup task: ${backupTasks}`);
+console.log(`--------------------extra task----------------------`);
+//extra task
+const newTask1: string = "Learn React";
+if (newTask1.trim() === "") {
+  console.log(`Task cannot be empty!`);
+} else {
+  tasks.push(newTask1);
+  console.log(`Task added successfully!`);
+}
+console.log(`-----------------------2-------------------`);
+//Extra Challenge 2 – Display tasks in reverse order
+for (let i = tasks.length - 1; i >= 0; i--) {
+  console.log(tasks[i]);
+}
+console.log(`---------------------3---------------------`);
+//Extra Challenge 3 – Skip empty strings
+
+for (const task of tasks) {
+  if (task.trim() == "") {
+    continue;
+  }
+  console.log(task);
+}
+console.log(`---------------------4---------------------`);
+//Extra Challenge 4 – Display the first three tasks
+const firstThreeTasks = tasks.slice(0, 3);
+console.log(firstThreeTasks);
+console.log(`---------------------5---------------------`);
+//Extra Challenge 5 – Display the first and last task
+if (tasks.length === 0) {
+  console.log("No tasks available.");
+} else {
+  console.log(tasks[0]);
+  console.log(tasks[tasks.length - 1]);
+}
