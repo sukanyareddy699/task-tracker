@@ -228,3 +228,56 @@ if (tasks.length === 0) {
   console.log(tasks[0]);
   console.log(tasks[tasks.length - 1]);
 }
+
+// Day 4
+/*const students: string[] = [
+  "Anna",
+  "John",
+  "Maria",
+  "David"
+];
+students.foreach((student:string)=>{
+  console.log(`student:${student}`)
+});*/
+console.log(`--------------day 4----------------------`);
+
+// Challenge 1: Convert task titles to uppercase
+function getTaskTitles(): string[] {
+  return tasks.map((task) => task.toUpperCase());
+}
+console.log(getTaskTitles());
+// Challenge 2: Get the length of each task title
+function getTaskTitleLengths(): number[] {
+  return tasks.map((task) => task.length);
+}
+console.log(getTaskTitleLengths());
+// Challenge 3: Check if there are long tasks
+function hasLongTasks(length: number): boolean {
+  return tasks.some((task) => task.length > length);
+}
+console.log(hasLongTasks(20));
+// Challenge 4: Calculate total characters
+function getTotalCharacters(): number {
+  return tasks.reduce((total, task) => total + task.length, 0);
+}
+console.log(getTotalCharacters());
+// Challenge 5: Check tasks without case sensitivity
+function taskExists(title: string): boolean {
+  return tasks.some((task) => task.toLowerCase() === title.toLowerCase());
+}
+console.log(taskExists("Learn TypeScript"));
+console.log(taskExists("learn typescript"));
+console.log(taskExists("LEARN TYPESCRIPT"));
+// ========================================
+// Test Extra Challenges
+// ========================================
+
+console.log("Uppercase tasks:", getTaskTitles());
+
+console.log("Task title lengths:", getTaskTitleLengths());
+
+console.log("Has long tasks:", hasLongTasks(20));
+
+console.log("Total characters:", getTotalCharacters());
+
+console.log("Task exists:", taskExists("learn typescript"));
