@@ -104,7 +104,7 @@ Time spent: ${percentageSpent}%
 
 `);
 
-// day 3  -1
+/* // day 3  -1
 const tasks: string[] = [
   "Learn TypeScript",
   "Practice CSS",
@@ -227,7 +227,7 @@ if (tasks.length === 0) {
 } else {
   console.log(tasks[0]);
   console.log(tasks[tasks.length - 1]);
-}
+} */
 
 // Day 4
 /*const students: string[] = [
@@ -239,7 +239,7 @@ if (tasks.length === 0) {
 students.foreach((student:string)=>{
   console.log(`student:${student}`)
 });*/
-console.log(`--------------day 4----------------------`);
+/* console.log(`--------------day 4----------------------`);
 
 // Challenge 1: Convert task titles to uppercase
 function getTaskTitles(): string[] {
@@ -267,12 +267,12 @@ function taskExists(title: string): boolean {
 }
 console.log(taskExists("Learn TypeScript"));
 console.log(taskExists("learn typescript"));
-console.log(taskExists("LEARN TYPESCRIPT"));
+console.log(taskExists("LEARN TYPESCRIPT")); */
 // ========================================
 // Test Extra Challenges
 // ========================================
 
-console.log("Uppercase tasks:", getTaskTitles());
+/* console.log("Uppercase tasks:", getTaskTitles());
 
 console.log("Task title lengths:", getTaskTitleLengths());
 
@@ -281,3 +281,239 @@ console.log("Has long tasks:", hasLongTasks(20));
 console.log("Total characters:", getTotalCharacters());
 
 console.log("Task exists:", taskExists("learn typescript"));
+
+
+ */
+// ========================================
+// Types
+// ========================================
+
+type TaskStatus = "todo" | "in-progress" | "completed";
+type TaskPriority = "low" | "medium" | "high";
+
+interface Task {
+  id: string;
+  title: string;
+  description?: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+  estimatedMinutes: number;
+  spentMinutes: number;
+  createdAt: Date | string;
+}
+
+// ========================================
+// Data
+// ========================================
+
+const tasks: Task[] = [
+  {
+    id: "task-1",
+    title: "Learn TypeScript DOM types",
+    description: "Practice narrowing HTMLElement and HTMLProgressElement.",
+    priority: "high",
+    status: "completed",
+    estimatedMinutes: 90,
+    spentMinutes: 60,
+    createdAt: "2026-12-10",
+  },
+  {
+    id: "task-2",
+    title: "Style task cards",
+    description: "Check spacing and responsive layout.",
+    priority: "medium",
+    status: "completed",
+    estimatedMinutes: 60,
+    spentMinutes: 75,
+    createdAt: "2026-12-12",
+  },
+  {
+    id: "task-3",
+    title: "Review accessibility labels",
+    priority: "low",
+    status: "in-progress",
+    estimatedMinutes: 45,
+    spentMinutes: 20,
+    createdAt: "2026-12-14",
+  },
+  {
+    id: "task-4",
+    title: "Prepare demo notes",
+    description: "Outline key takeaways for the next lecture.",
+    priority: "medium",
+    status: "todo",
+    estimatedMinutes: 30,
+    spentMinutes: 0,
+    createdAt: "2026-12-15",
+  },
+];
+
+// ========================================
+// Application logic
+// ========================================
+
+function getTasksByStatus(status: TaskStatus): Task[] {
+  return tasks.filter((task) => task.status === status);
+}
+
+function getCompletedTasks(): Task[] {
+  return getTasksByStatus("completed");
+}
+
+function getPendingTasks(): Task[] {
+  return tasks.filter((task) => task.status !== "completed");
+}
+
+function getSortedTasks(taskList: Task[] = tasks): Task[] {
+  const priorityRank: Record<TaskPriority, number> = {
+    high: 0,
+    medium: 1,
+    low: 2,
+  };
+  return [...taskList].sort(
+    (a, b) => priorityRank[a.priority] - priorityRank[b.priority],
+  );
+}
+
+function searchTasks(query: string): Task[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return [...tasks];
+  return tasks.filter(
+    (task) =>
+      task.title.toLowerCase().includes(normalized) ||
+      (task.description?.toLowerCase().includes(normalized) ?? false),
+  );
+}
+
+function formatDateYMD(value: Date | string): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toISOString().slice(0, 10);
+}
+
+// ========================================
+// Rendering
+// ========================================
+
+function setElementText(selector: string, text: string): void {
+  const element = document.querySelector<HTMLElement>(selector);
+  if (!element) return;
+  element.textContent = text;
+}
+
+function createTaskCard(task: Task): HTMLLIElement {
+  const card = document.createElement("li");
+  card.className = "task-card";
+  card.dataset.taskId = task.id;
+
+  const titleEl = document.createElement("h3");
+  titleEl.className = "task-title";
+  titleEl.textContent = task.title;
+
+  const descEl = document.createElement("p");
+  descEl.className = "task-description";
+  descEl.textContent = task.description?.trim()
+    ? task.description
+    : "No description provided";
+
+  const metaEl = document.createElement("div");
+  metaEl.className = "task-meta";
+
+  const priorityEl = document.createElement("span");
+  priorityEl.className = `task-priority priority-${task.priority}`;
+  priorityEl.textContent = `Priority: ${task.priority}`;
+
+  const statusEl = document.createElement("span");
+  statusEl.className = `task-status status-${task.status}`;
+  statusEl.textContent = `Status: ${task.status}`;
+
+  metaEl.append(priorityEl, statusEl);
+
+  // Tidsinformation (Avsnitt 3)
+  const timeContainer = document.createElement("div");
+  timeContainer.className = "task-time";
+
+  const estimated = Math.max(0, task.estimatedMinutes);
+  const spent = Math.max(0, task.spentMinutes);
+  const remaining = Math.max(0, estimated - spent);
+  const exceeded = Math.max(0, spent - estimated);
+
+  const estimatedEl = document.createElement("span");
+  estimatedEl.textContent = `Estimated: ${estimated} min`;
+
+  const spentEl = document.createElement("span");
+  spentEl.textContent = `Spent: ${spent} min`;
+
+  const remainingEl = document.createElement("span");
+  remainingEl.textContent = `Remaining: ${remaining} min`;
+
+  timeContainer.append(estimatedEl, spentEl, remainingEl);
+
+  if (exceeded > 0) {
+    const exceededEl = document.createElement("span");
+    exceededEl.className = "time-exceeded";
+    exceededEl.textContent = `Exceeded: ${exceeded} min`;
+    timeContainer.append(exceededEl);
+  }
+
+  // Skapandedatum (Extra 3)
+  const dateEl = document.createElement("p");
+  dateEl.className = "task-date";
+  dateEl.textContent = `Created: ${formatDateYMD(task.createdAt)}`;
+
+  card.append(titleEl, descEl, metaEl, timeContainer, dateEl);
+  return card;
+}
+
+function renderTasks(taskList: Task[] = tasks): void {
+  const listEl = document.querySelector<HTMLUListElement>("#task-list");
+  const countEl = document.querySelector<HTMLElement>("#task-count");
+  const emptyStateEl = document.querySelector<HTMLElement>("#empty-state");
+
+  if (countEl) {
+    const count = taskList.length;
+    countEl.textContent = `${count} ${count === 1 ? "task" : "tasks"}`;
+  }
+
+  if (emptyStateEl) {
+    emptyStateEl.hidden = taskList.length > 0;
+  }
+
+  if (!listEl) return;
+
+  const cards = taskList.map((task) => createTaskCard(task));
+  listEl.replaceChildren(...cards);
+}
+
+function renderStatistics(): void {
+  const totalTasks = tasks.length;
+  const todoTasks = getTasksByStatus("todo").length;
+  const inProgressTasks = getTasksByStatus("in-progress").length;
+  const completedTasks = getCompletedTasks().length;
+
+  setElementText("#total-tasks", String(totalTasks));
+  setElementText("#todo-tasks", String(todoTasks));
+  setElementText("#in-progress-tasks", String(inProgressTasks));
+  setElementText("#completed-tasks", String(completedTasks));
+
+  // Extra 1 & Extra 2: Completion rate + progress bar
+  const completionRate =
+    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+
+  setElementText("#completion-rate", `${completionRate}%`);
+
+  const progressEl = document.querySelector<HTMLProgressElement>(
+    "#completion-progress",
+  );
+  if (progressEl) {
+    progressEl.value = completionRate;
+    progressEl.textContent = `${completionRate}%`;
+  }
+}
+
+// ========================================
+// Application
+// ========================================
+
+renderTasks();
+renderStatistics();
