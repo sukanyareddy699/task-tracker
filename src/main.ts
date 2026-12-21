@@ -1,295 +1,10 @@
-/* Day 1 Mondag */
-console.log("Welcome to Task Tracker!");
-console.log("Version 1.0.0");
-console.log("Application started");
-console.log("Hello World");
-console.log("Hello World");
-
-let purpose: string = "Learn TypeScript";
-
-console.log(purpose);
-purpose = "42";
-/*taskTitle = 42;*/
-
-/* Day 2 Tisdag */
-
-const appName = "Task Tracker";
-const appVersion = "1.0.0";
-const taskTitle = "Learn Typescript";
-const taskDescription = "Practice TypeScript fundamentals";
-let priority: number = 3;
-const estimatedMinutes = 60;
-let spentMinutes = 75;
-let isCompleted = true; //false;
-
-// const remainingMinutes = estimatedMinutes - spentMinutes;
-
-const remainingMinutes = Math.max(0, estimatedMinutes - spentMinutes);
-
-console.log(`Remaining time: ${remainingMinutes} minutes`);
-
-const percentageSpent = (spentMinutes / estimatedMinutes) * 100;
-
-console.log(`Time spent: ${percentageSpent}%`);
-
-let priorityLabel = "";
-
-switch (priority) {
-  case 1:
-    priorityLabel = "Low";
-    break;
-  case 2:
-    priorityLabel = "Medium";
-    break;
-  case 3:
-    priorityLabel = "High";
-    break;
-  default:
-    priorityLabel = "Unknown";
-}
-
-console.log(`Priority: ${priorityLabel}`);
-
-const status = isCompleted ? "Completed" : "Not completed";
-
-console.log(`Status: ${status}`);
-
-const displayTitle = taskTitle || "Untitled task";
-const displayDescription = taskDescription || "No description provided";
-
-console.log(`Task: ${displayTitle}`);
-console.log(`Description: ${displayDescription}`);
-
-const exceededMinutes = Math.max(0, spentMinutes - estimatedMinutes);
-
-console.log(`Exceeded time: ${exceededMinutes} minutes`);
-
-if (priority === 3 && !isCompleted) {
-  console.log("Warning: This task has high priority!");
-}
-
-if (spentMinutes > estimatedMinutes) {
-  console.log("Warning: Estimated time exceeded!");
-}
-
-if (spentMinutes === estimatedMinutes && !isCompleted) {
-  console.log("Warning: No estimated time remaining!");
-}
-
-if (isCompleted) {
-  console.log("Great job! This task is completed.");
-}
-
-console.log(`
-========== ${appName} ==========
-Version: ${appVersion}
-================================
-Task: ${displayTitle}
-Description: ${displayDescription}
-
-Priority: ${priorityLabel}
-Status: ${status}
-
-----------------------------------
-        Time information 
------------------------------------
-
-Estimated time: ${estimatedMinutes} minutes
-Time spent: ${spentMinutes} minutes
-Remaining time: ${remainingMinutes} minutes
-Exceeded time: ${exceededMinutes} minutes
-Time spent: ${percentageSpent}%
-
-================================
-
-`);
-
-/* // day 3  -1
-const tasks: string[] = [
-  "Learn TypeScript",
-  "Practice CSS",
-  "Learn Git",
-  "Update portfolio",
-  "Read documentation",
-];
-console.log(tasks);
-console.log(`------------------------------------------`);
-// 2
-const newTask: string = "Learn React";
-if (tasks.includes(newTask)) {
-  console.log("Task already exists!");
-} else {
-  tasks.push(newTask);
-  console.log(`Task added: ${newTask}`);
-}
-console.log(`------------------------------------------`);
-// 3
-const taskToRemove: string = "Practice CSS";
-const index = tasks.indexOf(taskToRemove);
-if (index != -1) {
-  tasks.splice(index, 1);
-  console.log("Task removed: Practice CSS");
-} else {
-  console.log("Task not found!");
-}
-
-console.log(`------------------------------------------`);
-//4
-const searchTask: string = "Learn Git";
-const searchTask1: string = "Learn Python";
-if (tasks.includes(searchTask)) {
-  console.log(`Search: ${searchTask}`);
-  console.log(`Result: Task found!`);
-} else {
-  console.log(`Result: Task not found!`);
-}
-
-console.log(`------------------------------------------`);
-//5
-const TaskTracker: string[] = [
-  " Learn TypeScript",
-  " Learn Git",
-  " Update portfolio",
-  " Read documentation",
-  " Learn React",
-];
-
-console.log(TaskTracker);
-console.log(`------------------------------------------`);
-
-//6
-console.log(`
-=======================
-             TASK TRACKER
-=======================
-`);
-for (let i = 0; i < tasks.length; i++) {
-  console.log(`${i + 1}. ${tasks[i]}`);
-}
-console.log(`--------------------------------------
-Total tasks: ${tasks.length}
-==========================`);
-
-//7
-console.log(`
-=======================
-    TASK TRACKER
-=======================
-`);
-if (tasks.length > 0) {
-  for (let i = 0; i < tasks.length; i++) {
-    console.log(`${i + 1}. ${tasks[i]}`);
-  }
-} else {
-  console.log(`No tasks available.`);
-}
-console.log(`
-----------------------------
-Total tasks: ${tasks.length}
-==========================`);
-
-//8
-const backupTasks = [...tasks];
-backupTasks.push("Learn Python");
-console.log(`Original task: ${tasks}`);
-console.log(`Backup task: ${backupTasks}`);
-console.log(`--------------------extra task----------------------`);
-//extra task
-const newTask1: string = "Learn React";
-if (newTask1.trim() === "") {
-  console.log(`Task cannot be empty!`);
-} else {
-  tasks.push(newTask1);
-  console.log(`Task added successfully!`);
-}
-console.log(`-----------------------2-------------------`);
-//Extra Challenge 2 – Display tasks in reverse order
-for (let i = tasks.length - 1; i >= 0; i--) {
-  console.log(tasks[i]);
-}
-console.log(`---------------------3---------------------`);
-//Extra Challenge 3 – Skip empty strings
-
-for (const task of tasks) {
-  if (task.trim() == "") {
-    continue;
-  }
-  console.log(task);
-}
-console.log(`---------------------4---------------------`);
-//Extra Challenge 4 – Display the first three tasks
-const firstThreeTasks = tasks.slice(0, 3);
-console.log(firstThreeTasks);
-console.log(`---------------------5---------------------`);
-//Extra Challenge 5 – Display the first and last task
-if (tasks.length === 0) {
-  console.log("No tasks available.");
-} else {
-  console.log(tasks[0]);
-  console.log(tasks[tasks.length - 1]);
-} */
-
-// Day 4
-/*const students: string[] = [
-  "Anna",
-  "John",
-  "Maria",
-  "David"
-];
-students.foreach((student:string)=>{
-  console.log(`student:${student}`)
-});*/
-/* console.log(`--------------day 4----------------------`);
-
-// Challenge 1: Convert task titles to uppercase
-function getTaskTitles(): string[] {
-  return tasks.map((task) => task.toUpperCase());
-}
-console.log(getTaskTitles());
-// Challenge 2: Get the length of each task title
-function getTaskTitleLengths(): number[] {
-  return tasks.map((task) => task.length);
-}
-console.log(getTaskTitleLengths());
-// Challenge 3: Check if there are long tasks
-function hasLongTasks(length: number): boolean {
-  return tasks.some((task) => task.length > length);
-}
-console.log(hasLongTasks(20));
-// Challenge 4: Calculate total characters
-function getTotalCharacters(): number {
-  return tasks.reduce((total, task) => total + task.length, 0);
-}
-console.log(getTotalCharacters());
-// Challenge 5: Check tasks without case sensitivity
-function taskExists(title: string): boolean {
-  return tasks.some((task) => task.toLowerCase() === title.toLowerCase());
-}
-console.log(taskExists("Learn TypeScript"));
-console.log(taskExists("learn typescript"));
-console.log(taskExists("LEARN TYPESCRIPT")); */
-// ========================================
-// Test Extra Challenges
-// ========================================
-
-/* console.log("Uppercase tasks:", getTaskTitles());
-
-console.log("Task title lengths:", getTaskTitleLengths());
-
-console.log("Has long tasks:", hasLongTasks(20));
-
-console.log("Total characters:", getTotalCharacters());
-
-console.log("Task exists:", taskExists("learn typescript"));
-
-
- */
 // ========================================
 // Types
 // ========================================
 
 type TaskStatus = "todo" | "in-progress" | "completed";
 type TaskPriority = "low" | "medium" | "high";
+type SortOrder = "default" | "title" | "priority";
 
 interface Task {
   id: string;
@@ -302,11 +17,18 @@ interface Task {
   createdAt: Date | string;
 }
 
+interface FilterState {
+  search: string;
+  status: "all" | TaskStatus;
+  priority: "all" | TaskPriority;
+  sortOrder: SortOrder;
+}
+
 // ========================================
 // Data
 // ========================================
 
-const tasks: Task[] = [
+let tasks: Task[] = [
   {
     id: "task-1",
     title: "Learn TypeScript DOM types",
@@ -319,7 +41,7 @@ const tasks: Task[] = [
   },
   {
     id: "task-2",
-    title: "Style task cards",
+    title: "Style CSS task cards",
     description: "Check spacing and responsive layout.",
     priority: "medium",
     status: "completed",
@@ -348,9 +70,27 @@ const tasks: Task[] = [
   },
 ];
 
+const filters: FilterState = {
+  search: "",
+  status: "all",
+  priority: "all",
+  sortOrder: "default",
+};
+
 // ========================================
 // Application logic
 // ========================================
+
+function getStatusLabel(status: TaskStatus): string {
+  switch (status) {
+    case "todo":
+      return "To do";
+    case "in-progress":
+      return "In progress";
+    case "completed":
+      return "Completed";
+  }
+}
 
 function getTasksByStatus(status: TaskStatus): Task[] {
   return tasks.filter((task) => task.status === status);
@@ -360,29 +100,59 @@ function getCompletedTasks(): Task[] {
   return getTasksByStatus("completed");
 }
 
-function getPendingTasks(): Task[] {
-  return tasks.filter((task) => task.status !== "completed");
+function removeTask(taskId: string): void {
+  tasks = tasks.filter((task) => task.id !== taskId);
 }
 
-function getSortedTasks(taskList: Task[] = tasks): Task[] {
-  const priorityRank: Record<TaskPriority, number> = {
-    high: 0,
-    medium: 1,
-    low: 2,
-  };
-  return [...taskList].sort(
-    (a, b) => priorityRank[a.priority] - priorityRank[b.priority],
-  );
+function updateTaskStatus(taskId: string, status: TaskStatus): void {
+  const target = tasks.find((task) => task.id === taskId);
+  if (!target) return;
+  target.status = status;
 }
 
-function searchTasks(query: string): Task[] {
+function addSpentTime(taskId: string, minutesToAdd: number): void {
+  const target = tasks.find((task) => task.id === taskId);
+  if (!target) return;
+  target.spentMinutes = Math.max(0, target.spentMinutes + minutesToAdd);
+}
+
+function searchTasks(taskList: Task[], query: string): Task[] {
   const normalized = query.trim().toLowerCase();
-  if (!normalized) return [...tasks];
-  return tasks.filter(
-    (task) =>
-      task.title.toLowerCase().includes(normalized) ||
-      (task.description?.toLowerCase().includes(normalized) ?? false),
+  if (!normalized) return [...taskList];
+  return taskList.filter((task) =>
+    task.title.toLowerCase().includes(normalized),
   );
+}
+
+function sortTasks(taskList: Task[], sortOrder: SortOrder): Task[] {
+  if (sortOrder === "title") {
+    return [...taskList].sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  if (sortOrder === "priority") {
+    const rank: Record<TaskPriority, number> = {
+      high: 0,
+      medium: 1,
+      low: 2,
+    };
+    return [...taskList].sort((a, b) => rank[a.priority] - rank[b.priority]);
+  }
+
+  return [...taskList];
+}
+
+function getVisibleTasks(): Task[] {
+  let result = searchTasks(tasks, filters.search);
+
+  if (filters.status !== "all") {
+    result = result.filter((task) => task.status === filters.status);
+  }
+
+  if (filters.priority !== "all") {
+    result = result.filter((task) => task.priority === filters.priority);
+  }
+
+  return sortTasks(result, filters.sortOrder);
 }
 
 function formatDateYMD(value: Date | string): string {
@@ -425,11 +195,10 @@ function createTaskCard(task: Task): HTMLLIElement {
 
   const statusEl = document.createElement("span");
   statusEl.className = `task-status status-${task.status}`;
-  statusEl.textContent = `Status: ${task.status}`;
+  statusEl.textContent = `Status: ${getStatusLabel(task.status)}`;
 
   metaEl.append(priorityEl, statusEl);
 
-  // Tidsinformation (Avsnitt 3)
   const timeContainer = document.createElement("div");
   timeContainer.className = "task-time";
 
@@ -456,16 +225,65 @@ function createTaskCard(task: Task): HTMLLIElement {
     timeContainer.append(exceededEl);
   }
 
-  // Skapandedatum (Extra 3)
   const dateEl = document.createElement("p");
   dateEl.className = "task-date";
   dateEl.textContent = `Created: ${formatDateYMD(task.createdAt)}`;
 
-  card.append(titleEl, descEl, metaEl, timeContainer, dateEl);
+  // Controls: status select, +15 min (Extra 6), Delete
+  const actionsEl = document.createElement("div");
+  actionsEl.className = "task-actions";
+
+  const statusSelect = document.createElement("select");
+  statusSelect.className = "task-status-select";
+  statusSelect.setAttribute("aria-label", `Change status for ${task.title}`);
+
+  const statusOptions: Array<{ value: TaskStatus; label: string }> = [
+    { value: "todo", label: getStatusLabel("todo") },
+    { value: "in-progress", label: getStatusLabel("in-progress") },
+    { value: "completed", label: getStatusLabel("completed") },
+  ];
+
+  for (const optionData of statusOptions) {
+    const option = document.createElement("option");
+    option.value = optionData.value;
+    option.textContent = optionData.label;
+    option.selected = task.status === optionData.value;
+    statusSelect.append(option);
+  }
+
+  statusSelect.addEventListener("change", () => {
+    const nextStatus = statusSelect.value as TaskStatus;
+    updateTaskStatus(task.id, nextStatus);
+    renderApp();
+  });
+
+  const addTimeBtn = document.createElement("button");
+  addTimeBtn.type = "button";
+  addTimeBtn.className = "add-time-btn";
+  addTimeBtn.textContent = "+15 min";
+  addTimeBtn.addEventListener("click", () => {
+    addSpentTime(task.id, 15);
+    renderApp();
+  });
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "delete-task-btn";
+  deleteBtn.textContent = "Delete";
+  deleteBtn.addEventListener("click", () => {
+    const confirmed = window.confirm(`Delete "${task.title}"?`);
+    if (!confirmed) return;
+    removeTask(task.id);
+    renderApp();
+  });
+
+  actionsEl.append(statusSelect, addTimeBtn, deleteBtn);
+
+  card.append(titleEl, descEl, metaEl, timeContainer, dateEl, actionsEl);
   return card;
 }
 
-function renderTasks(taskList: Task[] = tasks): void {
+function renderTasks(taskList: Task[] = getVisibleTasks()): void {
   const listEl = document.querySelector<HTMLUListElement>("#task-list");
   const countEl = document.querySelector<HTMLElement>("#task-count");
   const emptyStateEl = document.querySelector<HTMLElement>("#empty-state");
@@ -476,7 +294,15 @@ function renderTasks(taskList: Task[] = tasks): void {
   }
 
   if (emptyStateEl) {
-    emptyStateEl.hidden = taskList.length > 0;
+    const isEmpty = taskList.length === 0;
+    emptyStateEl.hidden = !isEmpty;
+
+    if (isEmpty) {
+      emptyStateEl.textContent =
+        tasks.length === 0
+          ? "No tasks available."
+          : "No tasks match your search or filters.";
+    }
   }
 
   if (!listEl) return;
@@ -496,7 +322,6 @@ function renderStatistics(): void {
   setElementText("#in-progress-tasks", String(inProgressTasks));
   setElementText("#completed-tasks", String(completedTasks));
 
-  // Extra 1 & Extra 2: Completion rate + progress bar
   const completionRate =
     totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
 
@@ -511,9 +336,64 @@ function renderStatistics(): void {
   }
 }
 
+function renderApp(): void {
+  renderTasks(getVisibleTasks());
+  renderStatistics();
+}
+
+// ========================================
+// Event handling
+// ========================================
+
+function initializeEvents(): void {
+  const searchInput = document.querySelector<HTMLInputElement>("#search-input");
+  const statusFilter =
+    document.querySelector<HTMLSelectElement>("#status-filter");
+  const priorityFilter =
+    document.querySelector<HTMLSelectElement>("#priority-filter");
+  const sortOrderSelect =
+    document.querySelector<HTMLSelectElement>("#sort-order");
+  const resetBtn =
+    document.querySelector<HTMLButtonElement>("#reset-filters-btn");
+
+  searchInput?.addEventListener("input", () => {
+    filters.search = searchInput.value;
+    renderTasks(getVisibleTasks());
+  });
+
+  statusFilter?.addEventListener("change", () => {
+    filters.status = statusFilter.value as FilterState["status"];
+    renderTasks(getVisibleTasks());
+  });
+
+  priorityFilter?.addEventListener("change", () => {
+    filters.priority = priorityFilter.value as FilterState["priority"];
+    renderTasks(getVisibleTasks());
+  });
+
+  sortOrderSelect?.addEventListener("change", () => {
+    filters.sortOrder = sortOrderSelect.value as SortOrder;
+    renderTasks(getVisibleTasks());
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    filters.search = "";
+    filters.status = "all";
+    filters.priority = "all";
+    filters.sortOrder = "default";
+
+    if (searchInput) searchInput.value = "";
+    if (statusFilter) statusFilter.value = "all";
+    if (priorityFilter) priorityFilter.value = "all";
+    if (sortOrderSelect) sortOrderSelect.value = "default";
+
+    renderTasks(getVisibleTasks());
+  });
+}
+
 // ========================================
 // Application
 // ========================================
 
-renderTasks();
-renderStatistics();
+initializeEvents();
+renderApp();
