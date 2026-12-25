@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Tracker</title>
-    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./src/style.css" />
     <script type="module" src="./dist/main.js"></script>
   </head>
   <body>
@@ -18,7 +18,6 @@
           id="new-task-button"
           class="button button-primary"
           type="button"
-          disabled
         >
           + New task
         </button>
@@ -64,12 +63,11 @@
               id="task-search"
               type="search"
               placeholder="Search by title…"
-              disabled
             />
           </div>
           <div class="field">
             <label for="status-filter">Status</label
-            ><select id="status-filter" disabled>
+            ><select id="status-filter">
               <option value="all">All statuses</option>
               <option value="todo">To do</option>
               <option value="in-progress">In progress</option>
@@ -78,7 +76,7 @@
           </div>
           <div class="field">
             <label for="priority-filter">Priority</label
-            ><select id="priority-filter" disabled>
+            ><select id="priority-filter">
               <option value="all">All priorities</option>
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -87,7 +85,7 @@
           </div>
           <div class="field">
             <label for="sort-order">Sort by</label
-            ><select id="sort-order" disabled>
+            ><select id="sort-order">
               <option value="default">Default</option>
               <option value="title">Title</option>
               <option value="priority">Priority</option>
