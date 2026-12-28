@@ -10,7 +10,12 @@ import {
   resetFilters,
   validateTask,
   getVisibleTasks,
+  getTasks,
+  initializeTasks,
 } from "./tasks.js";
+
+import { fetchExampleTasks } from "./api.js";
+import { saveTasks } from "./storage.js";
 
 import {
   closeTaskForm,
@@ -142,7 +147,64 @@ function initializeFormEvents(): void {
   });
 }
 
+function initializeExampleTasksEvents(): void {
+  const button = document.querySelector<HTMLButtonElement>(
+    "#load-example-tasks-button",
+  );
+
+  if (!button) return;
+
+  let message = document.querySelector<HTMLParagraphElement>(
+    "#example-tasks-message",
+  );
+
+  if (!message) {
+    message = document.createElement("p");
+    message.id = "example-tasks-message";
+    message.setAttribute("role", "status");
+    button.insertAdjacentElement("afterend", message);
+  }
+
+  button.addEventListener("click", async () => {
+    if (getTasks().length > 0) {
+      message.textContent =
+        "You already have tasks. Example tasks cannot be loaded.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+    message.textContent = "Loading example tasks...";
+
+    try {
+      const exampleTasks = await fetchExampleTasks();
+
+      if (getTasks().length > 0) {
+        message.textContent =
+          "Tasks were added while loading. Example tasks were not loaded.";
+        return;
+      }
+
+      if (!saveTasks(exampleTasks)) {
+        throw new Error("Could not save example tasks");
+      }
+
+      initializeTasks(exampleTasks);
+      renderApp();
+
+      message.textContent = "Example tasks loaded successfully!";
+    } catch (error) {
+      console.error(error);
+      message.textContent = "Could not load example tasks.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Load example tasks";
+    }
+  });
+}
+
 export function initializeEvents(): void {
   initializeFilterEvents();
   initializeFormEvents();
+  initializeExampleTasksEvents();
 }
